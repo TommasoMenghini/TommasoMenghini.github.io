@@ -6,7 +6,7 @@ nav: true
 nav_order: 5
 ---
 
-**Leggere** è una mia passione, di seguito la lista dei libri che ho letto (aggiornata al Giugno 2026):
+**Leggere** è una mia passione, di seguito la lista dei libri che ho letto (aggiornata all'Ottobre 2026):
 
 ## Pre - 2021
 
@@ -159,3 +159,9 @@ nav_order: 5
 8. Dubliners [EN] - James Joyce 
 9. Uomini senza donne - Haruki Murakami
 10. A Moveable Feast [EN] - Ernest Hemingway
+11. Martin Eden [EN] - Jack London
+12. Teatro (Drammi principali e Atti unici) - Anton Cechov
+13. Romeo e Giulietta - William Shakespeare
+14. A Portrait of the Artist as a Young Man - James Joyce
+15. Il giocatore - Fëdor Dostoevskij
+16. Un altro giro di giostra - Tiziano Terzani
