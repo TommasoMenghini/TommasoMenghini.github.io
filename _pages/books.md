@@ -9,6 +9,8 @@ nav_order: 5
 
 **Leggere** è una mia passione, di seguito la lista dei libri che ho letto (aggiornata all'Ottobre 2026):
 
+<!-- elenco-libri: la pagina inglese riprende da qui in poi -->
+
 ## Pre - 2021
 
 1. Delitto e castigo - Fëdor Dostoevskij
