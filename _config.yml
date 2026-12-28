@@ -10,6 +10,8 @@ contact_note: >
   
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Sito personale di Tommaso Menghini, laureato in Scienze Statistiche ed Economiche a Milano-Bicocca: progetti, curriculum e letture.
+description_en: >
+  Personal website of Tommaso Menghini, statistician with an M.Sc. in Statistics and Economics from Milano-Bicocca: projects, CV and readings.
 footer_text: >
 keywords: Tommaso Menghini, statistica, statistica bayesiana, data science, Milano-Bicocca # add your own keywords or leave empty
 lang: it # the language of your site (for example: en, fr, cn, ru, etc.)

@@ -1,4 +1,5 @@
 ---
+ref: home
 layout: about
 title: chi sono
 permalink: /

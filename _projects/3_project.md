@@ -1,4 +1,5 @@
 ---
+ref: project-3
 layout: page
 title: Clustering Bayesiano 
 description: Salso e Greedy Search, algoritmi a confronto per l’ottimizzazione bayesiana del clustering dei dati attraverso processo decisionale

@@ -1,4 +1,5 @@
 ---
+ref: project-2
 layout: page
 title: Mercato Immobiliare a Milano
 description: Generalized Additive Models per la Previsione dei Prezzi delle Case a Milano

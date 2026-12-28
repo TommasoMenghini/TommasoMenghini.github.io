@@ -6,17 +6,19 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [
-  {%- for page in site.pages -%}
-    {%- if page.permalink == '/' -%}{%- assign about_title = page.title | strip -%}{%- endif -%}
-  {%- endfor -%}
+  {%- for home in site.pages -%}
+    {%- if home.ref == 'home' -%}
   {
-    id: "nav-{{ about_title | slugify }}",
-    title: "{{ about_title | truncatewords: 13 }}",
+    id: "nav-{{ home.title | slugify }}",
+    title: "{{ home.title | strip | truncatewords: 13 }}",
+    lang: "{{ home.lang | default: site.lang }}",
     section: "Navigation",
     handler: () => {
-      window.location.href = "{{ '/' | relative_url }}";
+      window.location.href = "{{ home.url | relative_url }}";
     },
   },
+    {%- endif -%}
+  {%- endfor -%}
   {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
   {%- for p in sorted_pages -%}
     {%- if p.nav and p.autogen == null -%}
@@ -43,6 +45,7 @@ ninja.data = [
           {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
           id: "nav-{{ title | slugify }}",
           title: "{{ title | truncatewords: 13 }}",
+          lang: "{{ p.lang | default: site.lang }}",
           description: "{{ p.description | strip_html | strip_newlines | escape | strip }}",
           section: "Navigation",
           handler: () => {
@@ -89,6 +92,7 @@ ninja.data = [
           {%- endif -%}
           id: "{{ collection.label }}-{{ title | slugify }}",
           title: '{{ title | escape | emojify | truncatewords: 13 }}',
+          lang: "{{ item.lang | default: site.lang }}",
           description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
           section: "{{ collection.label | capitalize }}",
           {%- unless item.inline -%}
@@ -338,4 +342,4 @@ ninja.data = [
       },
     },
   {%- endif -%}
-];
+].filter((item) => !item.lang || item.lang === document.documentElement.lang);

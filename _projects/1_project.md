@@ -1,4 +1,5 @@
 ---
+ref: project-1
 layout: page
 title: L'Affidabilità dei Sondaggi Elettorali
 description: Studio sull'affidabilità statistica degli istituti demoscopici e delle loro distorsioni sistematiche

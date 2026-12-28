@@ -1,4 +1,5 @@
 ---
+ref: cv
 layout: page
 permalink: /cv/
 title: cv

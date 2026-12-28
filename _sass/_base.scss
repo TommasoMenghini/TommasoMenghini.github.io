@@ -1496,3 +1496,18 @@ figure.cover {
 mjx-container[jax="CHTML"][display="true"] {
   overflow-x: auto;
 }
+
+// Language switch in the navbar
+
+.language-switch {
+  white-space: nowrap;
+
+  a {
+    color: var(--global-text-color);
+  }
+
+  a:hover,
+  strong {
+    color: var(--global-theme-color);
+  }
+}

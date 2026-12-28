@@ -1,0 +1,21 @@
+{% comment %}
+  Links to the same page in the other language. Two pages are paired when they share the same `ref`
+  in their front matter; English pages also set `lang: en`. Without a counterpart, it links to the other home page.
+{% endcomment %}
+{% assign it_url = '/' %}
+{% assign en_url = '/en/' %}
+{% if page.ref %}
+  {% assign all_pages = site.pages | concat: site.projects | where: 'ref', page.ref %}
+  {% for t in all_pages %}
+    {% if t.lang == 'en' %}{% assign en_url = t.url %}{% else %}{% assign it_url = t.url %}{% endif %}
+  {% endfor %}
+{% endif %}
+<li class="nav-item language-switch">
+  <span class="nav-link">
+    {% if page_lang == 'en' %}
+      <a href="{{ it_url | relative_url }}" hreflang="it" lang="it" aria-label="Versione italiana">IT</a> / <strong aria-current="true">EN</strong>
+    {% else %}
+      <strong aria-current="true">IT</strong> / <a href="{{ en_url | relative_url }}" hreflang="en" lang="en" aria-label="English version">EN</a>
+    {% endif %}
+  </span>
+</li>

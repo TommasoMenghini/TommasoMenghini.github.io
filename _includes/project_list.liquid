@@ -1,0 +1,12 @@
+{% assign page_lang = page.lang | default: site.lang %}
+{% assign sorted_projects = site.projects | sort: 'importance' %}
+<div class="projects">
+  <div class="row row-cols-1 row-cols-md-3">
+    {% for project in sorted_projects %}
+      {% assign project_lang = project.lang | default: site.lang %}
+      {% if project_lang == page_lang %}
+        {% include projects.liquid %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
