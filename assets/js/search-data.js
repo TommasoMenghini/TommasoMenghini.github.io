@@ -3,35 +3,80 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    lang: "en",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/en/";
+    },
+  },{
     id: "nav-chi-sono",
     title: "chi sono",
+    lang: "it",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
   },{id: "nav-cv",
           title: "cv",
+          lang: "en",
+          description: "My curriculum vitae (updated December 2026)",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/en/cv/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          lang: "it",
           description: "Ecco il mio curriculum vitae (aggiornato a Dicembre 2026)",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
           },
+        },{id: "nav-projects",
+          title: "projects",
+          lang: "en",
+          description: "A summary of some of my projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/en/projects/";
+          },
         },{id: "nav-progetti",
           title: "progetti",
+          lang: "it",
           description: "Sintesi di alcuni miei progetti.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
           },
+        },{id: "nav-repositories",
+          title: "repositories",
+          lang: "en",
+          description: "A selection of GitHub repositories (personal and academic projects).",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/en/repositories/";
+          },
         },{id: "nav-repository",
           title: "repository",
+          lang: "it",
           description: "Selezione di repository GitHub (progetti personali e didattici).",
           section: "Navigation",
           handler: () => {
             window.location.href = "/repositories/";
           },
+        },{id: "nav-library",
+          title: "library",
+          lang: "en",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/en/books/";
+          },
         },{id: "nav-libreria",
           title: "libreria",
+          lang: "it",
           description: "",
           section: "Navigation",
           handler: () => {
@@ -39,19 +84,40 @@ ninja.data = [{
           },
         },{id: "projects-l-39-affidabilità-dei-sondaggi-elettorali",
           title: 'L&amp;#39;Affidabilità dei Sondaggi Elettorali',
+          lang: "it",
           description: "Studio sull&#39;affidabilità statistica degli istituti demoscopici e delle loro distorsioni sistematiche",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_project/";
             },},{id: "projects-mercato-immobiliare-a-milano",
           title: 'Mercato Immobiliare a Milano',
+          lang: "it",
           description: "Generalized Additive Models per la Previsione dei Prezzi delle Case a Milano",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_project/";
             },},{id: "projects-clustering-bayesiano",
           title: 'Clustering Bayesiano',
+          lang: "it",
           description: "Salso e Greedy Search, algoritmi a confronto per l’ottimizzazione bayesiana del clustering dei dati attraverso processo decisionale",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_project/";
+            },},{id: "projects-the-reliability-of-election-polls",
+          title: 'The Reliability of Election Polls',
+          lang: "en",
+          description: "A study on the statistical reliability of polling organizations and their systematic biases",
+          section: "Projects",handler: () => {
+              window.location.href = "/en/projects/1_project/";
+            },},{id: "projects-the-milan-housing-market",
+          title: 'The Milan Housing Market',
+          lang: "en",
+          description: "Generalized Additive Models for predicting house prices in Milan",
+          section: "Projects",handler: () => {
+              window.location.href = "/en/projects/2_project/";
+            },},{id: "projects-bayesian-clustering",
+          title: 'Bayesian Clustering',
+          lang: "en",
+          description: "SALSO and Greedy Search: a comparison of two algorithms for Bayesian clustering based on a decision-theoretic approach",
+          section: "Projects",handler: () => {
+              window.location.href = "/en/projects/3_project/";
             },},{
         id: 'social-cv',
         title: 'CV',
@@ -99,4 +165,4 @@ ninja.data = [{
       handler: () => {
         setThemeSetting("system");
       },
-    },];
+    },].filter((item) => !item.lang || item.lang === document.documentElement.lang);
