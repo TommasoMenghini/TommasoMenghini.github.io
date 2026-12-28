@@ -59,17 +59,17 @@ Nel progetto si sono confrontati due algoritmi di ottimizzazione della partizion
 
 Attraverso uno studio di simulazione si è analizzato il comportamento dei due algoritmi al variare della dimensione campionaria e di alcuni parametri del modello. I risultati mostrano che, pur producendo soluzioni simili in termini di qualità del clustering, **SALSO** risulta più efficiente per campioni numerosi, mentre **Greedy** si dimostra più adatto a dataset più piccoli o strutture più semplici.
 
-Viene proposto anche un'applicazione ad un dataset reale, **Country Help**, contenente indicatori socio-economici di diversi paesi.
+Viene proposto anche un'applicazione ad un dataset reale, **Country-Data**, contenente indicatori socio-economici di diversi paesi.
 L’obiettivo è individuare gruppi di nazioni con caratteristiche simili senza imporre a priori il numero di cluster.
 
 Il modello bayesiano consente di identificare cluster interpretabili di paesi, evidenziare osservazioni ambigue o di confine, quantificare l’incertezza associata alla soluzione di clustering.
 
 <figure style="text-align: center;">
   <img src="/assets/img/gg_world.png"
-       alt="Clustering bayesiano Country Help"
+       alt="Clustering bayesiano Country-Data"
        style="max-width: 900px; width: 100%; height: auto;">
   <figcaption>
-    Clustering bayesiano dei paesi nel dataset <em>Country Help</em>.
+    Clustering bayesiano dei paesi nel dataset <em>Country-Data</em>.
   </figcaption>
 </figure>
 

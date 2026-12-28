@@ -17,8 +17,8 @@ related_publications:
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">📄 Thesis</h5>
-        <p class="card-text">Full master's thesis in PDF (in Italian).</p>
-        <a href="/assets/pdf/Tesi_corretta.pdf" class="btn btn-primary" target="_blank">
+        <p class="card-text">Full master's thesis in PDF (in English).</p>
+        <a href="/assets/pdf/Thesis_Election_Polls_EN.pdf" class="btn btn-primary" target="_blank">
           Download PDF
         </a>
       </div>
