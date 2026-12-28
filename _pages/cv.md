@@ -1,11 +1,14 @@
 ---
-layout: cv
+layout: page
 permalink: /cv/
 title: cv
-nav: false
-nav_order: 5
-cv_pdf: cv.pdf # you can also use external links here
-description: This is a description of the page. You can modify it in '_pages/cv.md'. You can also change or remove the top pdf download button.
-toc:
-  sidebar: left
+description: Ecco il mio curriculum vitae (aggiornato al Maggio 2026)
+nav: true
+nav_order: 2
 ---
+
+<iframe
+  src="/assets/pdf/cv.pdf"
+  width="100%"
+  height="800">
+</iframe>

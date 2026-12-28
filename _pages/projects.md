@@ -1,11 +1,10 @@
 ---
 layout: page
-title: projects
+title: progetti
 permalink: /projects/
 description: Sintesi di alcuni miei progetti.
 nav: true
 nav_order: 3
-display_categories: [work, fun]
 horizontal: false
 ---
 
