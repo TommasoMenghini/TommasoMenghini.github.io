@@ -269,6 +269,49 @@ button:focus-visible {
   }
 }
 
+// Repository page
+
+.repo-list {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.repo-card {
+  background-color: var(--global-code-bg-color);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem;
+
+  h2 {
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .repo-name,
+  .repo-language {
+    color: var(--global-text-color-light);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  // Language and buttons line up at the bottom of all the boxes
+  .repo-language {
+    margin-top: auto;
+  }
+}
+
+.repo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.repo-profile {
+  margin-top: 2rem;
+}
+
 // Home
 
 .hero {
@@ -354,9 +397,8 @@ button:focus-visible {
   max-width: 41rem;
   min-width: 0;
 
-  .more-info p {
-    color: var(--global-text-color-light);
-    margin: 0;
+  > p:last-child {
+    margin-bottom: 0;
   }
 }
 

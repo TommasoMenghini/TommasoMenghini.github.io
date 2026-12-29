@@ -1,21 +1,32 @@
-{% if site.data.repositories.github_users %}
+{% comment %} Boxes built from _data/repositories.yml: nothing is loaded from other sites {% endcomment %}
+{% assign repo_lang = page.lang | default: 'it' %}
+{% assign repos = site.data.repositories %}
+{% assign user_url = 'https://github.com/' | append: repos.github_user %}
 
-<h2>GitHub</h2>
-
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-  {% for user in site.data.repositories.github_users %}
-    {% include repository/repo_user.liquid username=user %}
+<div class="repo-list">
+  {% for item in repos.github_repos %}
+    {% assign text = item[repo_lang] %}
+    <div class="repo-card">
+      <h2>{{ text.title }}</h2>
+      <p class="repo-name">{{ item.repo }}</p>
+      <p>{{ text.text }}</p>
+      <p class="repo-language">{% if repo_lang == 'en' %}Language{% else %}Linguaggio{% endif %}: {{ item.language }}</p>
+      <div class="repo-links">
+        <a class="btn btn-primary" href="{{ user_url }}/{{ item.repo }}">
+          {%- if repo_lang == 'en' %}Code on GitHub{% else %}Codice su GitHub{% endif -%}
+        </a>
+        {% if item.project %}
+          {% assign project_url = item.project %}
+          {% if repo_lang == 'en' %}{% assign project_url = item.project | prepend: '/en' %}{% endif %}
+          <a class="btn btn-outline-primary" href="{{ project_url | relative_url }}">
+            {%- if repo_lang == 'en' %}The project{% else %}Il progetto{% endif -%}
+          </a>
+        {% endif %}
+      </div>
+    </div>
   {% endfor %}
 </div>
 
-<hr>
-
-{% endif %}
-
-<h2>Repository</h2>
-
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-  {% for repo in site.data.repositories.github_repos %}
-    {% include repository/repo.liquid repository=repo %}
-  {% endfor %}
-</div>
+<p class="repo-profile">
+  <a href="{{ user_url }}">{% if repo_lang == 'en' %}See my GitHub profile{% else %}Vai al mio profilo GitHub{% endif %}</a>
+</p>

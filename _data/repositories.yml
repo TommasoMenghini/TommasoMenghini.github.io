@@ -1,11 +1,38 @@
-github_users:
-  - TommasoMenghini
+# Boxes of the "repository" page, in this order. To add one, copy a block and change it.
+#   repo:     name of the repository on GitHub
+#   project:  address of the related page of this site (optional)
+#   language: programming language
+#   it / en:  title and text of the box in the two languages
 
-
-repo_description_lines_max: 2
+github_user: TommasoMenghini
 
 github_repos:
-  - TommasoMenghini/DPM-Models-for-Bayesian-Clustering
-  - TommasoMenghini/Milan-Housing
-  - TommasoMenghini/Reliability-and-Systematic-Biases-of-Polling-Organizations
+  - repo: Reliability-and-Systematic-Biases-of-Polling-Organizations
+    project: /projects/1_project/
+    language: R
+    it:
+      title: L'Affidabilità dei Sondaggi Elettorali
+      text: "Il codice della tesi magistrale: filtro di Kalman per stimare le intenzioni di voto e analisi degli errori dei sondaggi."
+    en:
+      title: The Reliability of Election Polls
+      text: "The code for my master's thesis: a Kalman filter to estimate voting intentions and an analysis of polling errors."
 
+  - repo: Milan-Housing
+    project: /projects/2_project/
+    language: R
+    it:
+      title: Mercato Immobiliare a Milano
+      text: "Previsione dei prezzi delle case a Milano con i Generalized Additive Models: preparazione dei dati, modelli e validazione."
+    en:
+      title: The Milan Housing Market
+      text: "Predicting house prices in Milan with Generalized Additive Models: data preprocessing, modeling, and validation."
+
+  - repo: DPM-Models-for-Bayesian-Clustering
+    project: /projects/3_project/
+    language: R
+    it:
+      title: Clustering Bayesiano
+      text: "Confronto tra SALSO e Greedy Search, con uno studio di simulazione e un'applicazione ai dati della World Bank."
+    en:
+      title: Bayesian Clustering
+      text: "A comparison of SALSO and Greedy Search, with a simulation study and an application to World Bank data."
