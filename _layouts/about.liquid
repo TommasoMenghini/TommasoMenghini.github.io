@@ -1,80 +1,70 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+{% comment %} Home page: opening with photo, biography, projects and latest books. The opening text is `intro` in the page's front matter. {% endcomment %}
+{% assign page_lang = page.lang | default: site.lang %}
+{% if page_lang == 'en' %}
+  {% assign prefix = '/en' %}
+{% else %}
+  {% assign prefix = '' %}
+{% endif %}
+{% capture full_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ full_name }}</h1>
+    {{ page.intro | markdownify }}
+    <div class="hero-links">
+      <a class="btn btn-primary" href="{{ site.data.socials.cv_pdf | relative_url }}" target="_blank" rel="noopener">
+        {%- if page_lang == 'en' %}Download CV{% else %}Scarica il CV{% endif -%}
+      </a>
+      <a class="btn btn-outline-primary" href="mailto:{{ site.data.socials.email | encode_email }}">
+        {%- if page_lang == 'en' %}Email me{% else %}Scrivimi{% endif -%}
+      </a>
+      <a class="btn btn-outline-primary" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+    {% include figure.liquid loading="eager" path=profile_image_path sizes="(min-width: 800px) 45vw, 100vw" alt=full_name cache_bust=true %}
+  </div>
+</section>
 
-    <div class="clearfix">{{ content }}</div>
+<section class="home-bio">
+  <div class="container">
+    <h2>{% if page_lang == 'en' %}About me{% else %}Chi sono{% endif %}</h2>
+    <div class="home-text">
+      {{ content }}
+      <div class="more-info">{{ page.profile.more_info }}</div>
+    </div>
+  </div>
+</section>
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
+<section class="home-projects">
+  <div class="container">
+    <h2><a href="{{ prefix | append: '/projects/' | relative_url }}">{% if page_lang == 'en' %}Projects{% else %}Progetti{% endif %}</a></h2>
+    {% include project_list.liquid %}
+  </div>
+</section>
 
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+{% comment %} The last books of the list in _pages/books.md, most recent first {% endcomment %}
+{% assign books_page = site.pages | where: 'permalink', '/books/' | first %}
+{% assign books = books_page.content | markdownify | split: '<li>' %}
+{% assign books_total = books.size | minus: 1 %}
+<section class="home-books">
+  <div class="container">
+    <div>
+      <h2><a href="{{ prefix | append: '/books/' | relative_url }}">{% if page_lang == 'en' %}Library{% else %}Libreria{% endif %}</a></h2>
+      <p>
+        {%- if page_lang == 'en' %}{{ books_total }} books read so far. The latest:{% else %}{{ books_total }} libri letti finora. Gli ultimi:{% endif -%}
+      </p>
+    </div>
+    <ul>
+      {% for i in (0..4) %}
+        {% assign n = books_total | minus: i %}
+        {% assign book = books[n] | split: '</li>' | first | strip_html | strip | replace: ' - ', ' – ' | split: ' – ' %}
+        <li><strong>{{ book.first }}</strong> {{ book.last }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

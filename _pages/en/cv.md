@@ -3,6 +3,7 @@ ref: cv
 lang: en
 layout: page
 title: cv
+heading: Curriculum vitae
 permalink: /en/cv/
 description: My curriculum vitae (updated December 2026)
 nav: true

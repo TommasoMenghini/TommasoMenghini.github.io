@@ -3,6 +3,7 @@ ref: cv
 layout: page
 permalink: /cv/
 title: cv
+heading: Curriculum vitae
 description: Ecco il mio curriculum vitae (aggiornato a Dicembre 2026)
 nav: true
 nav_order: 2

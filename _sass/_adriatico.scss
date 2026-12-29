@@ -1,0 +1,451 @@
+/*******************************************************************************
+ * "Adriatico": the look of this site. Loaded last, so it wins over the theme.
+ * To change a color, edit it here: first block = light version, second = dark.
+ ******************************************************************************/
+
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-latin-wght-italic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --sky: #c3def5; // cielo: apertura, menu e titoli delle pagine
+  --sand: #ecd3a4; // sabbia: fascia dei progetti
+  --wine: #742339; // cravatta: libreria, pulsanti e link
+  --button-text: #fff;
+  --global-text-color: #14233a;
+  --global-text-color-light: #56647a;
+  --global-theme-color: #742339;
+  --global-hover-color: #742339;
+  --global-divider-color: rgba(20, 35, 58, 0.15);
+  --global-footer-bg-color: #14233a;
+  --global-footer-text-color: #fff;
+  --global-code-bg-color: #eef5fb;
+}
+
+html[data-theme="dark"] {
+  --sky: #17385a;
+  --sand: #3d3322;
+  --wine: #5a1a2c;
+  --button-text: #2b0a14;
+  --global-bg-color: #0f1a2b;
+  --global-card-bg-color: #17253a;
+  --global-text-color: #e9eff6;
+  --global-text-color-light: #a9b7c8;
+  --global-theme-color: #f3a9ba;
+  --global-hover-color: #f3a9ba;
+  --global-hover-text-color: #2b0a14;
+  --global-divider-color: rgba(233, 239, 246, 0.2);
+  --global-footer-bg-color: #0a121f;
+  --global-footer-text-color: #e9eff6;
+  --global-code-bg-color: #17253a;
+}
+
+// Text
+
+body {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: inherit;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+
+strong,
+.font-weight-bold {
+  font-weight: 700 !important;
+}
+
+article p a,
+.home-text a,
+.publications a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+// Menu
+
+.navbar {
+  background-color: var(--sky);
+  border-bottom: 0;
+  min-height: 57px;
+  opacity: 1;
+
+  .navbar-brand.title {
+    font-weight: 750 !important;
+    letter-spacing: -0.02em;
+  }
+
+  .navbar-nav .nav-link {
+    font-weight: 400;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 700;
+  }
+}
+
+// Buttons
+
+.btn,
+.btn.btn-primary,
+.btn.btn-outline-primary {
+  margin: 0;
+  padding: 0.65rem 1.2rem;
+  border: 0 !important;
+  border-radius: 99px;
+  box-shadow: none !important;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.btn.btn-primary,
+.btn.btn-primary:hover,
+.btn.btn-primary:active,
+.btn.btn-primary:focus {
+  background-color: var(--global-theme-color) !important;
+  color: var(--button-text) !important;
+}
+
+.btn.btn-outline-primary,
+.btn.btn-outline-primary:hover,
+.btn.btn-outline-primary:active,
+.btn.btn-outline-primary:focus {
+  background-color: var(--global-bg-color) !important;
+  color: var(--global-text-color) !important;
+}
+
+.btn:hover {
+  text-decoration: underline !important;
+}
+
+// Inner pages: a sky band behind the title, as wide as the window
+
+.post > .post-header {
+  background-color: var(--sky);
+  box-shadow: 0 0 0 100vmax var(--sky);
+  clip-path: inset(0 -100vmax);
+  margin-bottom: 2.75rem;
+  padding: 3.5rem 0 2.25rem;
+
+  .post-title {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  // Titles are written in lowercase in the pages, because the menu uses them too
+  .post-title::first-letter {
+    text-transform: uppercase;
+  }
+
+  .post-description {
+    font-size: 1.15rem;
+    margin: 0.75rem 0 0;
+    max-width: 46rem;
+  }
+}
+
+.post > article {
+  > p,
+  > ul,
+  > ol,
+  > h2 {
+    max-width: 44rem;
+  }
+
+  > h2 {
+    margin: 2.5rem 0 1rem;
+  }
+
+  .card {
+    background-color: var(--global-code-bg-color);
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .card-title {
+    font-weight: 700;
+  }
+
+  .card .card-body .card-text {
+    color: var(--global-text-color-light);
+  }
+}
+
+.post > h2 {
+  margin-top: 2.5rem;
+}
+
+// Project cards (home and projects page)
+
+.projects {
+  .col {
+    padding-bottom: 1.75rem;
+  }
+
+  a:hover {
+    .card-title {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .card,
+  article & .card {
+    background: none;
+    border: 0;
+    box-shadow: none !important;
+
+    img {
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      height: auto;
+      object-fit: cover;
+    }
+
+    // The clustering map must be seen whole
+    .card-img-whole {
+      background-color: #fff;
+      object-fit: contain;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    .card-body {
+      padding: 1rem 0 0;
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 750;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-text {
+      color: var(--global-text-color);
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+  }
+}
+
+// Home
+
+.hero {
+  background-color: var(--sky);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  min-height: min(640px, calc(100vh - 56px));
+
+  h1 {
+    font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    margin: 0 0 1.5rem;
+  }
+
+  p {
+    font-size: 1.25rem;
+    margin: 0;
+    max-width: 33em;
+  }
+}
+
+.hero-text {
+  align-self: center;
+  min-width: 0;
+  padding: 3rem 5vw;
+  // Same left edge as the menu and the sections below
+  padding-left: max(15px, 50vw - #{$max-content-width * 0.5 - 15px});
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.9rem;
+}
+
+.hero-photo {
+  min-width: 0;
+  position: relative;
+
+  img {
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    object-position: 50% 40%;
+    position: absolute;
+    width: 100%;
+  }
+}
+
+.home-bio,
+.home-projects,
+.home-books {
+  padding: 4.25rem 0;
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+.home-bio .container,
+.home-books .container {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  grid-template-columns: 1fr 2fr;
+
+  // Bootstrap adds these to every container; in a grid they would take a cell
+  &::before,
+  &::after {
+    content: none;
+  }
+}
+
+.home-text {
+  max-width: 41rem;
+  min-width: 0;
+
+  .more-info p {
+    color: var(--global-text-color-light);
+    margin: 0;
+  }
+}
+
+.home-projects {
+  background-color: var(--sand);
+  padding-bottom: 2.5rem;
+
+  h2 {
+    margin-bottom: 1.75rem;
+  }
+}
+
+.home-books {
+  // The theme colors every text with this variable
+  --global-text-color: #fff;
+  --global-divider-color: #ffffff59;
+  background-color: var(--wine);
+  color: #fff;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    border-bottom: 1px solid var(--global-divider-color);
+    padding: 0.75rem 0;
+  }
+
+  strong {
+    margin-right: 0.4rem;
+  }
+}
+
+// Footer, always at the bottom even on short pages
+
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  > [role="main"] {
+    flex: 1 0 auto;
+  }
+}
+
+footer.sticky-bottom {
+  --global-text-color: var(--global-footer-text-color);
+  background-color: var(--global-footer-bg-color);
+  border: 0;
+  color: var(--global-footer-text-color);
+  padding: 1.75rem 0;
+}
+
+.home footer.sticky-bottom {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 800px) {
+  .hero,
+  .home-bio .container,
+  .home-books .container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-text {
+    padding: 2.5rem 15px 2rem;
+  }
+
+  .hero-links .btn {
+    padding: 0.65rem 0.95rem;
+  }
+
+  .hero-photo {
+    height: 27rem;
+  }
+
+  .post > article .row > .col-md-6 + .col-md-6 {
+    margin-top: 1rem;
+  }
+
+  .home-bio,
+  .home-projects,
+  .home-books {
+    padding: 3rem 0;
+  }
+}
