@@ -50,6 +50,22 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
+        },{id: "nav-articles",
+          title: "articles",
+          lang: "en",
+          description: "Short articles on statistics and survey methodology.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/en/articles/";
+          },
+        },{id: "nav-articoli",
+          title: "articoli",
+          lang: "it",
+          description: "Brevi articoli di statistica e metodologia dei sondaggi.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/articles/";
+          },
         },{id: "nav-repositories",
           title: "repositories",
           lang: "en",
@@ -82,7 +98,19 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/books/";
           },
-        },{id: "projects-l-39-affidabilità-dei-sondaggi-elettorali",
+        },{id: "articles-campioni-probabilistici-e-non-probabilistici-a-confronto",
+          title: 'Campioni probabilistici e non probabilistici a confronto',
+          lang: "it",
+          description: "Come vengono costruiti, quali errori comportano e quando possono essere utilizzati.",
+          section: "Articles",handler: () => {
+              window.location.href = "/articles/campioni-probabilistici-non-probabilistici/";
+            },},{id: "articles-probability-and-nonprobability-samples-compared",
+          title: 'Probability and nonprobability samples compared',
+          lang: "en",
+          description: "How they are built, which errors they involve, and when they can be used.",
+          section: "Articles",handler: () => {
+              window.location.href = "/en/articles/probability-nonprobability-samples/";
+            },},{id: "projects-l-39-affidabilità-dei-sondaggi-elettorali",
           title: 'L&amp;#39;Affidabilità dei Sondaggi Elettorali',
           lang: "it",
           description: "Studio sull&#39;affidabilità statistica degli istituti demoscopici e delle loro distorsioni sistematiche",
