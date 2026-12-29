@@ -139,6 +139,9 @@ newsletter:
 collections:
   projects:
     output: true
+  articles:
+    output: true
+    permalink: /articles/:name/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings

@@ -51,7 +51,7 @@
 {% endif %}
 
 {% if page.ref %}
-  {% assign translations = site.pages | concat: site.projects | where: 'ref', page.ref %}
+  {% assign translations = site.pages | concat: site.projects | concat: site.articles | where: 'ref', page.ref %}
   {% if translations.size > 1 %}
     {% for t in translations %}
       <link rel="alternate" hreflang="{{ t.lang | default: site.lang }}" href="{{ t.url | absolute_url }}">

@@ -1,0 +1,16 @@
+{% assign page_lang = page.lang | default: site.lang %}
+{% assign sorted_articles = site.articles | sort: 'date' | reverse %}
+<div class="article-list">
+  {% for item in sorted_articles %}
+    {% assign item_lang = item.lang | default: site.lang %}
+    {% if item_lang == page_lang %}
+      <div class="article-item">
+        <p class="article-date">{% include article_date.liquid date=item.date %}</p>
+        <div>
+          <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>

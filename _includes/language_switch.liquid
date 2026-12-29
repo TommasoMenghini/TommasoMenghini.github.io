@@ -5,7 +5,7 @@
 {% assign it_url = '/' %}
 {% assign en_url = '/en/' %}
 {% if page.ref %}
-  {% assign all_pages = site.pages | concat: site.projects | where: 'ref', page.ref %}
+  {% assign all_pages = site.pages | concat: site.projects | concat: site.articles | where: 'ref', page.ref %}
   {% for t in all_pages %}
     {% if t.lang == 'en' %}{% assign en_url = t.url %}{% else %}{% assign it_url = t.url %}{% endif %}
   {% endfor %}

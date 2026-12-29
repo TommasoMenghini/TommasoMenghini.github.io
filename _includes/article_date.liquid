@@ -1,0 +1,13 @@
+{%- comment -%} Prints a date in the language of the page, for example "30 dicembre 2026" or "December 30, 2026". {%- endcomment -%}
+{%- assign article_lang = page.lang | default: site.lang -%}
+{%- if article_lang == 'en' -%}
+  {%- assign article_day = include.date | date: '%B %-d, %Y' -%}
+{%- else -%}
+  {%- assign months = 'gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre' | split: ',' -%}
+  {%- assign month_index = include.date | date: '%-m' | minus: 1 -%}
+  {%- assign day = include.date | date: '%-d' -%}
+  {%- if day == '1' -%}{%- assign day = '1º' -%}{%- endif -%}
+  {%- assign year = include.date | date: '%Y' -%}
+  {%- assign article_day = day | append: ' ' | append: months[month_index] | append: ' ' | append: year -%}
+{%- endif -%}
+<time datetime="{{ include.date | date: '%Y-%m-%d' }}">{{ article_day }}</time>
