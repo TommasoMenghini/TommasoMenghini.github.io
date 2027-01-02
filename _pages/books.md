@@ -7,7 +7,7 @@ nav: true
 nav_order: 5
 ---
 
-**Leggere** è una mia passione, di seguito la lista dei libri che ho letto (aggiornata all'Ottobre 2026):
+**Leggere** è una mia passione, di seguito la lista dei libri che ho letto (aggiornata a Gennaio 2027):
 
 <!-- elenco-libri: la pagina inglese riprende da qui in poi -->
 
@@ -168,3 +168,7 @@ nav_order: 5
 14. A Portrait of the Artist as a Young Man - James Joyce
 15. Il giocatore - Fëdor Dostoevskij
 16. Un altro giro di giostra - Tiziano Terzani
+17. Amleto - William Shakespeare
+18. Macbeth - William Shakespeare
+
+## 2027
